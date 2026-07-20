@@ -4,16 +4,18 @@
     "type": "module",
     "workspaces": ["frontend", "backend", "shared"],
     "scripts": {
-        "dev": "bun --cwd frontend run dev",
-        "dev:api": "bun --cwd backend run dev",
-        "build": "bun --cwd frontend run build",
-        "start": "bun --cwd backend run start",
-        "db:generate": "bun --cwd backend run db:generate",
-        "db:migrate": "bun --cwd backend run db:migrate",
-        "db:studio": "bun --cwd backend run db:studio",
+        "dev": "concurrently -n api,web -c blue,green \"bun --cwd=backend run dev\" \"bun --cwd=frontend run dev\"",
+        "dev:web": "bun --cwd=frontend run dev",
+        "dev:api": "bun --cwd=backend run dev",
+        "build": "bun --cwd=frontend run build",
+        "start": "bun --cwd=backend run start",
+        "db:generate": "bun --cwd=backend run db:generate",
+        "db:migrate": "bun --cwd=backend run db:migrate",
+        "db:studio": "bun --cwd=backend run db:studio",
         "typecheck": "bun --cwd shared run typecheck && bun --cwd backend run typecheck && bun --cwd frontend run typecheck"
     },
     "devDependencies": {
+        "concurrently": "^9.1.0",
         "typescript": "^5.7.0"
     }
 }
