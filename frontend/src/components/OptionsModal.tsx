@@ -35,7 +35,7 @@ export function OptionsModal({
                         type="time"
                         value={time}
                         onChange={(e) => setTime(e.target.value)}
-                        className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 outline-none focus:border-[var(--color-accent)]"
+                        className="rounded-md border border-border bg-bg px-3 py-2 outline-none focus:border-accent"
                     />
                 </label>
                 <label className="flex flex-col gap-1 text-sm">
@@ -51,7 +51,7 @@ export function OptionsModal({
                 </label>
                 <button
                     type="submit"
-                    className="mt-2 self-end rounded-md bg-[var(--color-accent)] px-4 py-2 font-medium text-white"
+                    className="mt-2 self-end rounded-md bg-accent px-4 py-2 font-medium text-white"
                 >
                     Save
                 </button>

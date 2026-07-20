@@ -18,12 +18,12 @@ export function Header({
                 <Link to="/" className="text-xl font-semibold no-underline">
                     Scheduler
                 </Link>
-                <nav className="flex gap-3 text-sm text-[var(--color-muted)]">
+                <nav className="flex gap-3 text-sm text-muted">
                     <Link
                         to="/"
                         className={
                             location.pathname === "/"
-                                ? "text-[var(--color-text)] underline"
+                                ? "text-text underline"
                                 : ""
                         }
                     >
@@ -33,7 +33,7 @@ export function Header({
                         to="/exams"
                         className={
                             location.pathname === "/exams"
-                                ? "text-[var(--color-text)] underline"
+                                ? "text-text underline"
                                 : ""
                         }
                     >
@@ -42,13 +42,13 @@ export function Header({
                 </nav>
             </div>
             <div className="flex items-center gap-3 text-sm">
-                <span className="hidden text-[var(--color-muted)] sm:inline">
+                <span className="hidden text-muted sm:inline">
                     {name}
                 </span>
                 <button
                     type="button"
                     onClick={onSignOut}
-                    className="rounded-md border border-[var(--color-border)] px-3 py-1 hover:bg-[var(--color-surface-2)]"
+                    className="rounded-md border border-border px-3 py-1 hover:bg-surface-2"
                 >
                     Sign out
                 </button>

@@ -25,14 +25,14 @@ export function FilledCell({
         <td
             ref={setNodeRef}
             style={style}
-            className="rounded-md border border-[var(--color-border)] p-1.5 align-top"
+            className="rounded-md border border-border p-1.5 align-top"
         >
             <button
                 type="button"
                 onClick={onEdit}
                 {...listeners}
                 {...attributes}
-                className="flex h-full w-full flex-col gap-0.5 text-left text-[var(--color-text)]"
+                className="flex h-full w-full flex-col gap-0.5 text-left text-text"
                 style={{ touchAction: "none" }}
             >
                 <div className="font-semibold leading-tight">{cell.name}</div>
@@ -62,13 +62,13 @@ export function EmptyCell({
             ref={setNodeRef}
             onClick={onAdd}
             className={
-                "rounded-md border border-[var(--color-border)] p-1.5 text-center align-top transition-colors " +
+                "rounded-md border border-border p-1.5 text-center align-top transition-colors " +
                 (isOver
-                    ? "border-[var(--color-accent)] bg-[var(--color-surface-2)]"
-                    : "bg-[var(--color-surface)]")
+                    ? "border-accent bg-surface-2"
+                    : "bg-surface")
             }
         >
-            <span className="text-[var(--color-muted)]">+</span>
+            <span className="text-muted">+</span>
         </td>
     );
 }

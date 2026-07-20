@@ -10,7 +10,7 @@ export default defineConfig({
         tailwindcss(),
         VitePWA({
             registerType: "autoUpdate",
-            includeAssets: ["favicon.png"],
+            includeAssets: ["favicon.svg"],
             manifest: {
                 name: "Scheduler",
                 short_name: "Scheduler",
@@ -21,15 +21,9 @@ export default defineConfig({
                 start_url: "/",
                 icons: [
                     {
-                        src: "scheduler-any.png",
+                        src: "favicon.svg",
                         sizes: "512x512",
-                        type: "image/png",
-                    },
-                    {
-                        src: "scheduler-maskable.png",
-                        sizes: "512x512",
-                        type: "image/png",
-                        purpose: "maskable",
+                        type: "image/svg+xml",
                     },
                 ],
             },

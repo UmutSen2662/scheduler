@@ -36,6 +36,3 @@ bun run db:studio    # drizzle studio
 
 The SQLite file is stored at `$DATA_DIR/scheduler.sqlite` (default `./data/`). In production, mount `DATA_DIR` to a persistent volume.
 
-## Old version
-
-The previous Svelte + Supabase implementation lives under `old/` for reference and is not part of the build.

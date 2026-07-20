@@ -109,7 +109,7 @@ export function Component() {
                 <button
                     type="button"
                     onClick={() => setShowOptions(true)}
-                    className="rounded-md border border-[var(--color-border)] px-3 py-1.5 text-sm hover:bg-[var(--color-surface-2)]"
+                    className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-surface-2"
                 >
                     Options
                 </button>
@@ -120,9 +120,9 @@ export function Component() {
                     <table className="w-full border-separate border-spacing-1 text-center text-sm">
                         <thead>
                             <tr>
-                                <th className="w-14 text-[var(--color-muted)]">Time</th>
+                                <th className="w-14 text-muted">Time</th>
                                 {DAYS.map((d) => (
-                                    <th key={d} className="font-medium text-[var(--color-muted)]">
+                                    <th key={d} className="font-medium text-muted">
                                         {d}
                                     </th>
                                 ))}
@@ -131,7 +131,7 @@ export function Component() {
                         <tbody>
                             {grid.map((row, r) => (
                                 <tr key={r}>
-                                    <td className="text-xs text-[var(--color-muted)]">
+                                    <td className="text-xs text-muted">
                                         {row.time}
                                     </td>
                                     {row.cells.map((cell, c) =>
@@ -190,12 +190,12 @@ export function Component() {
             )}
 
             {updateSchedule.isPending && (
-                <p className="text-center text-xs text-[var(--color-muted)]">
+                <p className="text-center text-xs text-muted">
                     saving…
                 </p>
             )}
             {updateSchedule.isError && (
-                <p className="text-center text-xs text-[var(--color-danger)]">
+                <p className="text-center text-xs text-danger">
                     failed to save: {updateSchedule.error?.message}
                 </p>
             )}

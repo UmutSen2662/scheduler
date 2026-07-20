@@ -13,6 +13,12 @@ export const env = {
     DATA_DIR: process.env.DATA_DIR ?? "./data",
     SERVE_SPA: process.env.SERVE_SPA === "true",
     BETTER_AUTH_URL: required("BETTER_AUTH_URL", "http://localhost:3000"),
+    BETTER_AUTH_TRUSTED_ORIGINS: (
+        process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? "http://localhost:5173"
+    )
+        .split(",")
+        .map((o) => o.trim())
+        .filter(Boolean),
     BETTER_AUTH_SECRET: required("BETTER_AUTH_SECRET", "dev-secret-change-me"),
     ADMIN_API_KEY: process.env.ADMIN_API_KEY ?? "",
     GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID ?? "",

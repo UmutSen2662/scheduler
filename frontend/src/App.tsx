@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { Navigate, Outlet, useNavigate } from "react-router-dom";
 import { authClient, useSession } from "@/lib/auth";
 import { Header } from "@/components/Header";
 
@@ -8,16 +8,14 @@ export function App() {
 
     if (isPending) {
         return (
-            <div className="flex min-h-dvh items-center justify-center text-[var(--color-muted)]">
+            <div className="flex min-h-dvh items-center justify-center text-muted">
                 Loading…
             </div>
         );
     }
 
     if (!session) {
-        // React Router will render /login via the parallel top-level route.
-        // We return null here so the protected layout doesn't flash.
-        return null;
+        return <Navigate to="/login" replace />;
     }
 
     return (
@@ -32,7 +30,7 @@ export function App() {
             <main className="flex-1">
                 <Outlet />
             </main>
-            <footer className="text-center text-xs text-[var(--color-muted)]">
+            <footer className="text-center text-xs text-muted">
                 <a
                     href="https://github.com/UmutSen2662/scheduler"
                     target="_blank"

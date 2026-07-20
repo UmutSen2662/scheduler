@@ -5,6 +5,7 @@ import { env } from "./env.js";
 
 export const auth = betterAuth({
     baseURL: env.BETTER_AUTH_URL,
+    trustedOrigins: [env.BETTER_AUTH_URL, ...env.BETTER_AUTH_TRUSTED_ORIGINS],
     secret: env.BETTER_AUTH_SECRET,
     database: drizzleAdapter(db, { provider: "sqlite", schema }),
     emailAndPassword: { enabled: true, autoSignIn: true, requireEmailVerification: false },

@@ -23,7 +23,7 @@ export function Modal({
             onClick={onClose}
         >
             <div
-                className="w-full max-w-md rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-xl"
+                className="w-full max-w-md rounded-lg border border-border bg-surface p-5 shadow-xl"
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="mb-4 flex items-center justify-between">
@@ -31,7 +31,7 @@ export function Modal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="text-[var(--color-muted)] hover:text-[var(--color-text)]"
+                        className="text-muted hover:text-text"
                         aria-label="close"
                     >
                         ✕

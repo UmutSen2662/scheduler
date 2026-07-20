@@ -49,7 +49,7 @@ export function Component() {
                         placeholder="name (optional)"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 outline-none focus:border-[var(--color-accent)]"
+                        className="rounded-md border border-border bg-surface px-3 py-2 outline-none focus:border-accent"
                     />
                 )}
                 <input
@@ -58,7 +58,7 @@ export function Component() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 outline-none focus:border-[var(--color-accent)]"
+                    className="rounded-md border border-border bg-surface px-3 py-2 outline-none focus:border-accent"
                 />
                 <input
                     type="password"
@@ -67,20 +67,20 @@ export function Component() {
                     minLength={8}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 outline-none focus:border-[var(--color-accent)]"
+                    className="rounded-md border border-border bg-surface px-3 py-2 outline-none focus:border-accent"
                 />
                 {error && (
-                    <p className="text-sm text-[var(--color-danger)]">{error}</p>
+                    <p className="text-sm text-danger">{error}</p>
                 )}
                 <button
                     type="submit"
                     disabled={busy}
-                    className="rounded-md bg-[var(--color-accent)] px-3 py-2 font-medium text-white disabled:opacity-50"
+                    className="rounded-md bg-accent px-3 py-2 font-medium text-white disabled:opacity-50"
                 >
                     {mode === "signin" ? "Sign in" : "Create account"}
                 </button>
             </form>
-            <p className="mt-4 text-center text-sm text-[var(--color-muted)]">
+            <p className="mt-4 text-center text-sm text-muted">
                 {mode === "signin" ? (
                     <>
                         no account?{" "}

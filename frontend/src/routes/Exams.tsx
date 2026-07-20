@@ -76,11 +76,11 @@ export function Component() {
                     placeholder="Add course codes (e.g. COMS 110)"
                     value={input}
                     onChange={(e) => setInput(e.target.value.toUpperCase())}
-                    className="flex-1 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]"
+                    className="flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
                 />
                 <button
                     type="submit"
-                    className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white"
+                    className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white"
                 >
                     Add
                 </button>
@@ -91,13 +91,13 @@ export function Component() {
                     {tags.map((tag) => (
                         <span
                             key={tag}
-                            className="flex items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs"
+                            className="flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-xs"
                         >
                             {tag}
                             <button
                                 type="button"
                                 onClick={() => removeTag(tag)}
-                                className="ml-1 text-[var(--color-muted)] hover:text-[var(--color-danger)]"
+                                className="ml-1 text-muted hover:text-danger"
                                 aria-label={`remove ${tag}`}
                             >
                                 ✕
@@ -110,7 +110,7 @@ export function Component() {
             <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-sm">
                     <thead>
-                        <tr className="border-b border-[var(--color-border)] text-left text-[var(--color-muted)]">
+                        <tr className="border-b border-border text-left text-muted">
                             <th className="py-2 pr-4">Course</th>
                             <th className="py-2 pr-4">In</th>
                             <th className="py-2 pr-4">Gap</th>
@@ -123,7 +123,7 @@ export function Component() {
                             <tr>
                                 <td
                                     colSpan={5}
-                                    className="py-6 text-center text-[var(--color-muted)]"
+                                    className="py-6 text-center text-muted"
                                 >
                                     No exams match your tags. Add course codes above.
                                 </td>
@@ -135,7 +135,7 @@ export function Component() {
                             return (
                                 <tr
                                     key={exam.courseExam + exam.startTime}
-                                    className="border-b border-[var(--color-border)]/40"
+                                    className="border-b border-border/40"
                                 >
                                     <td className="py-2 pr-4 font-medium">
                                         {exam.courseExam}
@@ -164,7 +164,7 @@ export function Component() {
                 </table>
             </div>
 
-            <p className="text-center text-xs text-[var(--color-muted)]">
+            <p className="text-center text-xs text-muted">
                 Notice: exam data may lag the CET system.{" "}{formatRelative(meta ?? null)}
             </p>
         </div>

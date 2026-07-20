@@ -51,7 +51,7 @@ export function CellModal({
             title={
                 <span>
                     {target.cell ? "Edit course" : "Add course"}{" "}
-                    <span className="text-sm font-normal text-[var(--color-muted)]">
+                    <span className="text-sm font-normal text-muted">
                         row {target.row} · col {target.col}
                     </span>
                 </span>
@@ -67,7 +67,7 @@ export function CellModal({
                         autoFocus
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 outline-none focus:border-[var(--color-accent)]"
+                        className="rounded-md border border-border bg-bg px-3 py-2 outline-none focus:border-accent"
                     />
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -77,7 +77,7 @@ export function CellModal({
                             type="text"
                             value={section}
                             onChange={(e) => setSection(e.target.value)}
-                            className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 outline-none focus:border-[var(--color-accent)]"
+                            className="rounded-md border border-border bg-bg px-3 py-2 outline-none focus:border-accent"
                         />
                     </label>
                     <label className="flex flex-col gap-1 text-sm">
@@ -86,7 +86,7 @@ export function CellModal({
                             type="text"
                             value={room}
                             onChange={(e) => setRoom(e.target.value)}
-                            className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 outline-none focus:border-[var(--color-accent)]"
+                            className="rounded-md border border-border bg-bg px-3 py-2 outline-none focus:border-accent"
                         />
                     </label>
                 </div>
@@ -96,7 +96,7 @@ export function CellModal({
                         type="color"
                         value={color}
                         onChange={(e) => setColor(e.target.value)}
-                        className="h-10 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)]"
+                        className="h-10 w-full rounded-md border border-border bg-bg"
                     />
                 </label>
                 <div className="flex justify-between gap-2 pt-2">
@@ -107,7 +107,7 @@ export function CellModal({
                                 onDelete();
                                 onClose();
                             }}
-                            className="rounded-md border border-[var(--color-danger)] px-3 py-2 text-sm text-[var(--color-danger)] hover:bg-[var(--color-danger)] hover:text-white"
+                            className="rounded-md border border-danger px-3 py-2 text-sm text-danger hover:bg-danger hover:text-white"
                         >
                             Delete
                         </button>
@@ -116,7 +116,7 @@ export function CellModal({
                     )}
                     <button
                         type="submit"
-                        className="rounded-md bg-[var(--color-accent)] px-4 py-2 font-medium text-white"
+                        className="rounded-md bg-accent px-4 py-2 font-medium text-white"
                     >
                         Save
                     </button>
