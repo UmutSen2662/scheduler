@@ -13,9 +13,22 @@ dist
 *.local
 old/node_modules
 old/dist
+old/package-lock.json
 examlist/venv
 examlist/.env
 examlist/__pycache__
+
+# new project
+backend/.sqlite
+backend/*.sqlite
+backend/*.sqlite-*
+backend/data
+data
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*

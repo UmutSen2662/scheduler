@@ -1,0 +1,14 @@
+{
+    "extends": "../tsconfig.base.json",
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "@/*": ["./src/*"],
+            "@scheduler/shared": ["../shared/src/index.ts"],
+            "@scheduler/shared/schema": ["../shared/src/schema.ts"],
+            "@scheduler/shared/validation": ["../shared/src/validation.ts"]
+        },
+        "types": ["vite/client"]
+    },
+    "include": ["src", "vite.config.ts"]
+}

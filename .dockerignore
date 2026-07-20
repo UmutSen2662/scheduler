@@ -1,7 +1,11 @@
 node_modules
-dist
-.svelte-kit
+**/node_modules
+**/dist
+**/.sqlite
+**/*.sqlite
+**/*.sqlite-*
+old
 .git
-.env
-.github
+.vscode
+docs
 *.log
