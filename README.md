@@ -13,17 +13,33 @@ METU NCC course scheduling and exam tracking PWA.
 
 ```bash
 bun install
-bun run dev          # vite dev server on :5173
-bun run dev:api      # hono on :3000 (run in another terminal)
+bun run dev
 ```
 
-Vite proxies `/api` to `http://localhost:3000`.
+Run only the frontend (`dev:web`) or the API (`dev:api`) if you prefer.
+
+### Environment variables
+
+Copy `backend/.env.example` to `backend/.env` and adjust. Key vars:
+
+| Variable | Default | Description |
+|---|---|---|
+| `DATA_DIR` | `./data` | SQLite parent directory |
+| `PORT` | `3000` | API server port |
+| `SERVE_SPA` | `false` | Serve SPA from backend; set `true` in Docker |
+| `BETTER_AUTH_SECRET` | – | Token signing secret (generate a real one for prod) |
 
 ## Build & run
 
 ```bash
 bun run build        # builds the SPA into frontend/dist
 bun run start        # runs the Hono server (serves /api and the SPA)
+```
+
+## Type checking
+
+```bash
+bun run typecheck
 ```
 
 ## Database
@@ -36,3 +52,14 @@ bun run db:studio    # drizzle studio
 
 The SQLite file is stored at `$DATA_DIR/scheduler.sqlite` (default `./data/`). In production, mount `DATA_DIR` to a persistent volume.
 
+## Auth
+
+better-auth handles authentication. OAuth providers (GitHub, Google) are optional — leave their env vars blank to skip them. Auth config lives in `backend/src/auth.ts`.
+
+## Packages
+
+| Workspace | Purpose |
+|---|---|
+| `shared/` (`@scheduler/shared`) | Schema, validation, and types shared by frontend and backend |
+| `backend/` (`@scheduler/backend`) | Hono API server, auth, database migrations |
+| `frontend/` (`@scheduler/frontend`) | Vite SPA, React UI |
