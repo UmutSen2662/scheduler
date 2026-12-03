@@ -1,27 +1,18 @@
-# Build stage
+# Build the static assets.
 FROM node:24-alpine AS builder
 
 WORKDIR /app
 
-# Copy package files
 COPY package.json package-lock.json ./
-
-# Install dependencies
 RUN npm ci
 
-# Copy all files
 COPY . .
-
-# Build the Svelte/Vite app
 RUN npm run build
 
-# Serve stage
+# Serve the build with nginx.
 FROM nginx:alpine
 
-# Copy built assets
 COPY --from=builder /app/dist /usr/share/nginx/html
-
-# Replace default Nginx configuration
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80

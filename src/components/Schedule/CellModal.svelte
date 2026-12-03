@@ -40,10 +40,10 @@
     $effect(() => {
         const colors = document.getElementsByClassName("colorBtn");
         for (let i = 0; i < colors.length; i++) {
-            colors[i].classList.remove("selected");
-            // @ts-ignore
-            if (colors[i].style.backgroundColor == "var(--{color})") {
-                colors[i].classList.add("selected");
+            const colorButton = /** @type {HTMLElement} */ (colors[i]);
+            colorButton.classList.remove("selected");
+            if (colorButton.style.backgroundColor == "var(--{color})") {
+                colorButton.classList.add("selected");
             }
         }
     });

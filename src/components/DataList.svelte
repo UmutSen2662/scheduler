@@ -18,7 +18,7 @@
     });
 </script>
 
-<!-- These are used as autocomplete for course codes, sections, and classrooms -->
+<!-- Autocomplete sources used by the schedule and tag inputs. -->
 <datalist id="courseCodes">
     {#each course_codes as course_code}
         <option value={course_code}></option>

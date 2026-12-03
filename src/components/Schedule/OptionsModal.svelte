@@ -112,7 +112,7 @@
     }
 
     #rowNum {
-        -webkit-appearance: none; /* Override default CSS styles */
+        -webkit-appearance: none; /* Reset native range styling. */
         appearance: none;
         width: 100%;
         height: 1.2rem;

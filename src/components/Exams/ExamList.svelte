@@ -49,6 +49,7 @@
         }
     });
 
+    // Build the countdown rows shown in the exam table.
     function calculations(exams) {
         const now = Date.now() - new Date().getTimezoneOffset() * 60000;
         const today = now - (now % 86400000);
@@ -57,16 +58,15 @@
 
         exams.forEach((exam) => {
             const dateObj = new Date(exam.start_time);
-            // Get the components of the date
             const year = dateObj.getFullYear();
-            const month = String(dateObj.getMonth() + 1).padStart(2, "0"); // Month is zero-indexed, so add 1
+            // JavaScript months are zero-indexed.
+            const month = String(dateObj.getMonth() + 1).padStart(2, "0");
             const day = String(dateObj.getDate()).padStart(2, "0");
             const weekday = dateObj.toLocaleString("en-US", {
                 weekday: "short",
             });
             const hour = String(dateObj.getHours()).padStart(2, "0");
             const minute = String(dateObj.getMinutes()).padStart(2, "0");
-            // Format the string
             const formattedDate = `${year}-${month}-${day} ${weekday} ${hour}:${minute}`;
             const date = dateObj.getTime() - (dateObj.getTime() % 86400000);
 

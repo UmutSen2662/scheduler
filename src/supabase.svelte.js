@@ -37,7 +37,6 @@ if (typeof window !== "undefined") {
     initializeSession();
 }
 
-// Check if a user is signed in
 async function checkSession(timeoutMs = 0) {
     if (!onlineState) return null;
 
@@ -227,75 +226,4 @@ export async function getLastUpdate() {
         return lastUpdated.getTime();
     }
     return 1741703246690;
-}
-
-export async function updateExams(midterms, finals) {
-    if (onlineState) {
-        if (midterms.length > 0) {
-            const deleteResponse = await supabase.from("exams").delete().eq("is_final", false);
-            if (deleteResponse.error) {
-                console.error("Error deleting old exams:", deleteResponse.error.message);
-                return;
-            }
-
-            const examlist = parseExamData(midterms, false);
-            const insertResponse = await supabase.from("exams").insert(examlist);
-            if (insertResponse.error) {
-                console.error("Failed to insert exams:", insertResponse.error.message);
-                return;
-            }
-
-            const { error } = await supabase.from("exams_update_date").upsert({ id: 1, last_updated: new Date() });
-            if (error) console.error("Failed to update exam timestamp:", error);
-        }
-
-        if (finals.length > 0) {
-            const deleteResponse = await supabase.from("exams").delete().eq("is_final", true);
-            if (deleteResponse.error) {
-                console.error("Error deleting old exams:", deleteResponse.error.message);
-                return;
-            }
-
-            const examlist = parseExamData(finals, true);
-            const insertResponse = await supabase.from("exams").insert(examlist);
-            if (insertResponse.error) {
-                console.error("Failed to insert exams:", insertResponse.error.message);
-                return;
-            }
-
-            const { error } = await supabase.from("exams_update_date").upsert({ id: 1, last_updated: new Date() });
-            if (error) console.error("Failed to update exam timestamp:", error);
-        }
-    }
-}
-
-function parseExamData(data, isFinal) {
-    const formatting = data.slice(0, 20).includes("Date");
-    const rows = data.split("\n").slice(1);
-    const parsed = [];
-
-    if (formatting) {
-        for (const row of rows) {
-            const columns = row.split("\t");
-            parsed.push({
-                course_exam: columns[0],
-                start_time: columns[1].split(" ")[0] + "T" + columns[2].slice(0, 5) + ":00",
-                classrooms: columns[3],
-                is_final: isFinal,
-            });
-        }
-    } else {
-        for (const row of rows) {
-            const columns = row.split("\t");
-            let time = columns[1].split(" ");
-            parsed.push({
-                course_exam: columns[0],
-                start_time: time[0] + "T" + time[2] + ":00",
-                classrooms: columns[3],
-                is_final: isFinal,
-            });
-        }
-    }
-
-    return parsed;
 }

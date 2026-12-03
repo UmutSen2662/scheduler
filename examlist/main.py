@@ -1,3 +1,5 @@
+"""Import CET exam exports into the shared Supabase exams table."""
+
 from supabase import create_client, Client
 from dotenv import load_dotenv
 from datetime import datetime
@@ -13,9 +15,10 @@ def update_exams(file_path):
 
     with open(file_path, "r", encoding="utf-8") as file:
         csv_reader = csv.reader(file)
-        next(csv_reader)  # skip header
+        next(csv_reader)  # The first row is the CET header.
         exams = []
 
+        # Replace the existing exams for the selected type.
         if "final" in file_path.lower():
             supabase.table("exams").delete().eq("is_final", True).execute()
             for row in csv_reader:
@@ -47,10 +50,9 @@ def update_exams(file_path):
         response = supabase.table("exams").insert(exams).execute()
         if response.data:
             print("Exams updated")
-            # Generate new timestamp (ISO 8601 format)
             new_timestamp = datetime.now().isoformat()
 
-            # Update last_updated timestamp in metadata table
+            # Keep the "last updated" notice in the client current.
             update_response = (
                 supabase.table("exams_update_date")
                 .update({"last_updated": new_timestamp})

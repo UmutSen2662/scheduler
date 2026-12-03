@@ -82,6 +82,7 @@ The production build is written to `dist/`. The frontend is configured in
 ## Exam importer
 
 The importer is a separate Python script for updating the shared exam table.
+It is the supported way to update exam data.
 
 ```bash
 cd examlist
@@ -96,6 +97,16 @@ The input is a CET export with course, date, time, and classroom columns. A
 filename containing `final` updates final exams; any other filename updates
 midterms. Use a server-side Supabase key for the importer and keep
 `examlist/.env` out of version control.
+
+## Database
+
+The app uses five tables in Supabase: `exams`, `exams_update_date`, `course`,
+`course_codes`, and `options`.
+
+To set up a fresh project, run [`supabase/schema.sql`](supabase/schema.sql)
+first, then [`supabase/rls.sql`](supabase/rls.sql). The schema creates the
+tables and the initial exam-update row; the policy file makes exam data
+read-only for clients and scopes the per-user tables to `auth.uid()`.
 
 ## Development
 
