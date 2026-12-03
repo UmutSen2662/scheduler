@@ -117,8 +117,9 @@ npm run build     # Vite build and PWA generation
 npm audit         # dependency audit
 ```
 
-CI runs `npm ci`, `npm audit --audit-level=high`, and `npm run build` on every
-push to `main` and on pull requests. The workflow is in
+CI runs `npm ci` and `npm run build` on every push to `main` and on pull
+requests. A separate, non-blocking job reports high-severity dependency
+advisories without failing the build. The workflow is in
 [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 The project does not currently have automated tests. The useful checks are a
