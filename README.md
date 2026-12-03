@@ -11,9 +11,9 @@ sign in to sync them.
 **[Open the live app](https://scheduler.umutsen.dev)** — works in any modern
 browser, installable on desktop and mobile
 
-![Scheduler with a weekly schedule and exam list](docs/screenshot.png)
+![Scheduler with a weekly schedule](docs/screenshots/01-schedule.webp)
 
-*The schedule and exam list, with a sample week.*
+*The weekly schedule, with a sample week.*
 
 ## What it does
 
@@ -33,6 +33,16 @@ browser, installable on desktop and mobile
   course autocomplete from what is already in your schedule.
 - **Imports exam data.** A small Python script loads CET exam exports into
   Supabase. See [Exam importer](#exam-importer).
+
+## Screenshots
+
+![Scheduler exam table](docs/screenshots/02-exams.webp)
+
+*The exam table, filtered to the course codes in the schedule.*
+
+![Adding a course](docs/screenshots/03-add-course.webp)
+
+*Adding a course to a grid cell.*
 
 ## How your data works
 
