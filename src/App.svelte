@@ -5,7 +5,6 @@
     import Schedule from "./components/Schedule/Schedule.svelte";
     import SecretComponent from "./components/SecretComponent.svelte";
 
-    // test
     let showSecretComponent = false;
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("admin") === "true") {
@@ -26,13 +25,17 @@
     main {
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
+        min-height: 100vh;
+        min-height: 100dvh;
     }
 
     a {
         margin: 1.2rem;
-        text-align: end;
+        margin-top: auto;
         margin-left: auto;
+        padding-top: 1.2rem;
+        text-align: end;
     }
 </style>

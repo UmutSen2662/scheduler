@@ -2,8 +2,23 @@
     "name": "scheduler",
     "private": true,
     "version": "0.0.0",
+    "description": "A PWA for planning METU NCC course schedules and tracking exams.",
     "type": "module",
-    "homepage": "https://umutsen2662.github.io/scheduler/",
+    "homepage": "https://scheduler.umutsen.dev",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/UmutSen2662/scheduler.git"
+    },
+    "keywords": [
+        "svelte",
+        "pwa",
+        "supabase",
+        "schedule",
+        "metu"
+    ],
+    "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+    },
     "scripts": {
         "dev": "vite",
         "build": "vite build",
@@ -16,8 +31,7 @@
         "vite-plugin-pwa": "^1.2.0"
     },
     "dependencies": {
-        "@supabase/supabase-js": "^2.120.0",
-        "is-online": "^12.0.2"
+        "@supabase/supabase-js": "^2.120.0"
     },
     "overrides": {
         "minimatch": "^11.0.10",

@@ -46,7 +46,6 @@ class Tags {
 
     removeTag(tag) {
         this.tags.delete(tag);
-        console.log("removed tag " + this.tags);
 
         updateCourseCodes(this.tags);
     }

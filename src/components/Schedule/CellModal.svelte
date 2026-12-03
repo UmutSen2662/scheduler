@@ -29,7 +29,6 @@
                 color = c.color;
             }
         });
-        console.log("color");
     });
 
     $effect(() => {
@@ -54,7 +53,6 @@
     });
 
     async function modalSave() {
-        console.log(color);
         const id = modals.cellModalId.slice(1, 3);
         const uid = await getUserId();
         if (uid) {
@@ -67,7 +65,7 @@
                 row: parseInt(id[0], 16),
                 col: parseInt(id[1], 16),
             });
-            if (error) console.log(error);
+            if (error) console.error("Failed to update course:", error);
         }
 
         let found = false;
@@ -105,7 +103,7 @@
                 .eq("userid", uid)
                 .eq("row", parseInt(id[0], 16))
                 .eq("col", parseInt(id[1], 16));
-            if (error) console.log(error);
+            if (error) console.error("Failed to delete course:", error);
         }
 
         schedule.schedule = schedule.schedule.filter(

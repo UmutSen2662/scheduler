@@ -246,7 +246,7 @@ export async function updateExams(midterms, finals) {
             }
 
             const { error } = await supabase.from("exams_update_date").upsert({ id: 1, last_updated: new Date() });
-            if (error) console.log(error);
+            if (error) console.error("Failed to update exam timestamp:", error);
         }
 
         if (finals.length > 0) {
@@ -264,7 +264,7 @@ export async function updateExams(midterms, finals) {
             }
 
             const { error } = await supabase.from("exams_update_date").upsert({ id: 1, last_updated: new Date() });
-            if (error) console.log(error);
+            if (error) console.error("Failed to update exam timestamp:", error);
         }
     }
 }
@@ -296,7 +296,6 @@ function parseExamData(data, isFinal) {
             });
         }
     }
-    console.log(parsed);
 
     return parsed;
 }
