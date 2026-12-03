@@ -154,3 +154,7 @@ from CET exports and may be out of date or incomplete.
 
 Scheduler is feature-complete and kept online as a showcase. It is not actively
 developed.
+
+## License
+
+MIT © 2026 Umut Şen. See [LICENSE](LICENSE).
